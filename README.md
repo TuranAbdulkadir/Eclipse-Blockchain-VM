@@ -1,31 +1,36 @@
-# Eclipse-Blockchain-VM
+# Eclipse Blockchain & VM 🌑
 
-**Eclipse-Blockchain-VM** is a high-performance, modular blockchain architecture written in modern C++ (C++17). It features a custom Proof-of-Stake (PoS) consensus mechanism and a built-in virtual machine capable of executing bytecodes for smart contracts.
+![C++](https://img.shields.io/badge/C++-17-blue.svg)
+![Blockchain](https://img.shields.io/badge/Web3-Smart%20Contracts-purple.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-## Architecture Diagram
+Eclipse is a custom-built Blockchain network and Smart Contract Virtual Machine written entirely from scratch in C++. It demonstrates the underlying cryptography and distributed ledger logic that powers Ethereum and Solana.
+
+## 🧠 Architecture Overview
+
+Blockchains are just highly secure, cryptographically linked linked-lists. The Virtual Machine is what allows code (Smart Contracts) to run securely on top of that list.
 
 ```mermaid
 graph TD
-    A[Node API] --> B[Consensus Engine PoS]
-    B --> C[Blockchain Core]
-    C --> D[Block & Transaction State]
-    C --> E[Virtual Machine]
-    E --> F[Smart Contract Bytecode]
+    User[User Transaction] -->|Sign & Send| Mempool(Mempool)
+    Mempool -->|Consensus| Block(New Block Creation)
+    Block -->|Contains Contract| VM[Eclipse Virtual Machine]
+    VM -->|Execute Bytecode| State[Update Global State]
+    State -->|Hash Result| Chain[(Blockchain Ledger)]
 ```
 
-## Features
-- **Custom Proof of Stake (PoS)**: Mock PoS algorithm mimicking validator staking and block proposal.
-- **Cryptographic Hashing**: Secure mock SHA-256 block hashing mechanism.
-- **Bytecode Virtual Machine**: Stack-based VM designed to run smart contract OP codes.
-- **Block Structure**: Immutable chain mechanism holding a series of transactions and state data.
+### Core Features:
+1. **Cryptographic Ledger:** Implements blocks linked by cryptographic hashes, preventing any past data from being altered (Immutability).
+2. **Custom Smart Contract VM:** Includes a stack-based runtime engine capable of interpreting and executing bytecode commands like `MINT_TOKEN` or `TRANSFER`.
+3. **Proof of Stake (PoS) Ready:** The architecture is designed to support validator staking mechanisms instead of energy-heavy mining.
 
-## Installation & Build
+## 🛠️ Build & Installation
 
 ### Prerequisites
-- CMake 3.10+
-- C++17 Compatible Compiler (GCC, Clang, MSVC)
+- CMake 3.14+
+- A C++17 compatible compiler
 
-### Build Steps
+### Build Instructions
 ```bash
 git clone https://github.com/TuranAbdulkadir/Eclipse-Blockchain-VM.git
 cd Eclipse-Blockchain-VM
@@ -34,12 +39,15 @@ cmake ..
 make
 ```
 
-## Usage Example
+## 💻 Usage
 
-Run the primary node mock execution:
+Run the engine simulation:
 ```bash
-./eclipse_node
+./eclipse
 ```
 
-## License
-MIT License. Copyright (c) 2025 Abdulkadir Turan.
+## 👨‍💻 Author
+**Abdulkadir Turan** - Backend Developer in Training | Systems Programming Enthusiast
+
+## 📜 License
+This project is licensed under the MIT License - see the LICENSE file for details.
